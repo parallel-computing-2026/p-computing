@@ -76,6 +76,9 @@ def main(filename: Path, num_cpus=DEFAULT_NUM_CPUS) -> None:
     total = sum(t for t, _ in results)
     count = sum(c for _, c in results)
 
+    if count == 0:
+        error("no log rows found")
+
     print(f"the average temperature is {(total / count):.2f}")
 
 
@@ -91,8 +94,10 @@ if __name__ == "__main__":
 
     try:
         num_cpus = int(sys.argv[2])
+        if num_cpus < 1:
+            raise ValueError
 
     except ValueError:
-        error(f"{sys.argv[2]} is not an int")
-
-    main(filename, num_cpus)  # type: ignore
+        error(f"{sys.argv[2]} is not an valid integer that is greater than 1")
+    else:
+        main(filename, num_cpus)
